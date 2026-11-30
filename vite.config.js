@@ -12,7 +12,7 @@ export default defineConfig({
     },
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
+        target: process.env.VITE_BACKEND_ORIGIN || 'http://localhost:5001',
         changeOrigin: true
       }
     }

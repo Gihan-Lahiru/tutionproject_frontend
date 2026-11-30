@@ -254,8 +254,17 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform">
-              <span className="text-white font-black text-lg tracking-wider">MW</span>
+            <div className="w-10 h-10 rounded-xl bg-slate-900 shadow-lg shadow-black/20 flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden border border-white/20">
+              <img
+                src="/lms/icons/logo.png"
+                alt="MW Learn"
+                className="w-full h-full object-contain p-1"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  if (e.currentTarget.nextSibling) e.currentTarget.nextSibling.style.display = 'block';
+                }}
+              />
+              <span className="text-white font-black text-lg tracking-wider hidden">MW</span>
             </div>
             <div className="block leading-tight max-w-[170px] sm:max-w-none">
               <span className={`block font-extrabold text-[13px] sm:text-lg truncate tracking-tight transition-colors ${

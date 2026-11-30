@@ -7,6 +7,7 @@ import {
 import api from '../../api/axios'
 import { toast } from 'react-toastify'
 import Cropper from 'react-easy-crop'
+import AppBrandingSettingsCard from '../../components/branding/AppBrandingSettingsCard'
 
 const createImage = (url) =>
   new Promise((resolve, reject) => {
@@ -585,6 +586,9 @@ export default function Settings() {
           </div>
         </div>
       </div>
+
+      {/* ── App Branding & PWA Logo Management ── */}
+      <AppBrandingSettingsCard />
     </div>
   )
 }
