@@ -7,7 +7,7 @@ import { resolveAssetUrl, formatShortDate } from '../../utils/dashboardUtils'
 import {
   LayoutDashboard, BookOpen, FileText, Users, Video, DollarSign,
   Settings as SettingsIcon, LogOut, ChevronLeft,
-  ChevronRight, Menu, X, Bell, ExternalLink
+  ChevronRight, Menu, X, Bell, ExternalLink, CheckSquare
 } from 'lucide-react'
 
 // Sub-pages
@@ -18,6 +18,7 @@ import Papers from './Papers'
 import Videos from './Videos'
 import Payments from './Payments'
 import SettingsPage from './Settings'
+import Quizzes from './Quizzes'
 
 export default function TeacherDashboard() {
   const { user, logout } = useContext(AuthContext)
@@ -112,6 +113,7 @@ export default function TeacherDashboard() {
     { path: '/teacher/classes',   icon: BookOpen,        label: 'Classes' },
     { path: '/teacher/students',  icon: Users,           label: 'Students', badge: pendingStudentsCount > 0 ? pendingStudentsCount : null },
     { path: '/teacher/papers',    icon: FileText,        label: 'Papers' },
+    { path: '/teacher/quizzes',   icon: CheckSquare,     label: 'Quizzes' },
     { path: '/teacher/videos',    icon: Video,           label: 'Videos' },
     { path: '/teacher/fees',      icon: DollarSign,      label: 'Fees', badge: pendingReceiptsCount > 0 ? pendingReceiptsCount : null },
     { path: '/teacher/settings',  icon: SettingsIcon,    label: 'Settings' },
@@ -395,6 +397,7 @@ export default function TeacherDashboard() {
             <Route path="classes"   element={<MyClasses />} />
             <Route path="students"  element={<Students />} />
             <Route path="papers"    element={<Papers />} />
+            <Route path="quizzes"   element={<Quizzes />} />
             <Route path="videos"    element={<Videos />} />
             <Route path="fees"      element={<Payments />} />
             <Route path="settings"  element={<SettingsPage />} />
