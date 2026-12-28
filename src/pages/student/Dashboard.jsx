@@ -317,9 +317,9 @@ export default function StudentDashboard() {
             onClick={() => setSidebarOpen(false)}
             className="mx-3.5 my-3.5 rounded-xl p-3 flex items-center gap-3 bg-slate-50/80 hover:bg-blue-50/50 border border-slate-200/80 hover:border-blue-200 transition-all duration-200 group cursor-pointer"
           >
-            {getProfileImageSrc(user?.profile_picture) ? (
+            {getProfileImageSrc(user?.profilePicture || user?.profile_picture) ? (
               <img 
-                src={getProfileImageSrc(user.profile_picture)}
+                src={getProfileImageSrc(user.profilePicture || user.profile_picture)}
                 alt={user.name}
                 className="w-10 h-10 rounded-full object-cover shrink-0 border border-slate-200"
               />

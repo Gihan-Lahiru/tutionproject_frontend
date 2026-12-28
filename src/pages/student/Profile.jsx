@@ -242,7 +242,7 @@ export default function Profile() {
           headers: { 'Content-Type': 'multipart/form-data' }
         })
         toast.success('Profile picture updated successfully!')
-        setUser({ ...user, profile_picture: response.data.profile_picture })
+        setUser({ ...user, profilePicture: response.data.profilePicture || response.data.profile_picture })
         setProfilePic(null)
         setPreviewUrl(null)
       } catch {
@@ -377,9 +377,9 @@ export default function Profile() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div className="flex items-end gap-4 flex-wrap sm:flex-nowrap">
               <div className="relative shrink-0">
-                {getProfileImageSrc(user?.profile_picture) ? (
+                {getProfileImageSrc(user?.profilePicture || user?.profile_picture) ? (
                   <img
-                    src={getProfileImageSrc(user?.profile_picture)}
+                    src={getProfileImageSrc(user?.profilePicture || user?.profile_picture)}
                     alt={user?.name}
                     className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md bg-white"
                   />

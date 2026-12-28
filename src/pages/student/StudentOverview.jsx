@@ -193,9 +193,9 @@ export default function StudentOverview() {
       <div className="rounded-2xl p-6 sm:p-8 bg-white border border-slate-200/90 shadow-xs relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="flex items-center gap-4">
-            {getProfileImageSrc(user?.profile_picture) ? (
+            {getProfileImageSrc(user?.profilePicture || user?.profile_picture) ? (
               <img
-                src={getProfileImageSrc(user?.profile_picture)}
+                src={getProfileImageSrc(user?.profilePicture || user?.profile_picture)}
                 alt={user?.name}
                 className="w-16 h-16 rounded-2xl object-cover shrink-0 border-2 border-white shadow-md shadow-blue-500/10"
               />
